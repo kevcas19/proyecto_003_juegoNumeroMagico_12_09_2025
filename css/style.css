@@ -1,0 +1,142 @@
+/* Importamos una fuente para un look más moderno */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+/* Variables de color para fácil personalización */
+:root {
+  --bg-color: #512e65;
+  --container-color: #ffffff;
+  --primary-color: #007bff;
+  --primary-hover-color: #0056b3;
+  --text-color: #333;
+  --border-color: #ccc;
+  --win-color: #28a745;
+  --lose-color: #dc3545;
+  --hint-color: #ffc107;
+}
+
+/* Estilos generales y reseteo básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-image: url("../img/background.png");
+  min-height: 100vh;
+  position: relative; /* Necesario para posicionar el pseudo-elemento */
+  z-index: 1; /* Asegura que el contenido esté por encima */
+  color: var(--text-color);
+  display: flex; /* Usamos flexbox para centrar el juego */
+  justify-content: center;
+  align-items: center;
+}
+
+body::before {
+  /*Para controlar elementos detrás del body*/
+  content: ""; /* Requerido para que el pseudo-elemento se muestre */
+  position: absolute; /* Lo saca del flujo normal */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; /* Lo expande para que cubra todo */
+
+  /* --- AQUÍ ESTÁ LA MAGIA --- */
+  background-image: inherit; /* Hereda la misma imagen de fondo del body */
+  background-size: cover; /* Cubre toda la pantalla sin deformarse */
+  background-position: center; /* Centra la imagen */
+  background-repeat: no-repeat; /* Evita que la imagen se repita */
+  filter: blur(5px); /* Aplica un difuminado de 5 píxeles */
+
+  z-index: -1; /* Lo envía detrás del contenido del body */
+}
+
+/* Contenedor principal del juego */
+.game-container {
+  background-color: var(--container-color);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 90%; /*El ancho del contenedor será del 90 % del ancho total*/
+  min-width: 550px; /*El ancho del contenedor no puede comedir los 550 px*/
+  max-width: 600px; /*El ancho del contenedor no puede superar los 600 px*/
+}
+
+header h1 {
+  margin-bottom: 10px;
+  font-size: 1.8em;
+}
+
+header p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* Sección de entrada del número */
+.input-section {
+  display: flex;
+  justify-content: center;
+  gap: 5px; /* Espacio entre el input y el botón */
+  margin-bottom: 20px;
+}
+
+#guessInput {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  width: 190px;
+  font-size: 1em;
+  text-align: center;
+}
+
+#submitGuess,
+#playAgain {
+  padding: 10px 20px;
+  border: none;
+  background-image: linear-gradient(to right, #470e97, #0c031a);
+  color: white;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+#submitGuess:hover,
+#playAgain:hover {
+  background-color: var(--primary-hover-color);
+}
+
+/* Sección de resultados y mensajes */
+.result-section {
+  margin-bottom: 20px;
+}
+
+.feedback-message { /*Mensaje de retroalimentación*/
+  font-size: 1.2em;
+  font-weight: 600;
+  min-height: 30px; /* Para evitar que la interfaz salte al aparecer el mensaje */
+}
+
+/* Clases dinámicas para los colores de los mensajes */
+.win {
+  color: var(--win-color);
+}
+.lose {
+  color: var(--lose-color);
+}
+.hint {
+  color: var(--hint-color);
+}
+
+.previous-guesses {
+  font-weight: 600;
+  color: #555;
+}
+
+/* Clase de utilidad para ocultar elementos */
+.hidden {
+  display: none;
+}

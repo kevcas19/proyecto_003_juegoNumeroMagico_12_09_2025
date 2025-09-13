@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨Magic number game ✨</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="icon" type="image/png" href="./img/ico.png" />
+  </head>
+  <body>
+    <main class="game-container"> <!--Contenedor total-->
+      <header> <!--Textos en cabecera-->
+        <h1>🪄Guess the magic number🪄</h1>
+        <p>Try guess a number between 1 and 100. You have 10 attempts!</p>
+      </header>
+
+      <section class="input-section">  <!--Sección de entrada-->
+        <input 
+          title="Fill in this field"
+          type="number"
+          id="guessInput"
+          placeholder="Enter a number"
+          min="1"
+          max="100"
+          required
+        /> <!-- Espacio para ingresar números -->
+        <button id="submitGuess">Try</button> <!--Botón para hacer el intento-->
+      </section>
+
+      <section class="result-section"> <!--Sección de resultados-->
+        <p class="feedback-message"></p>
+        <p>Previous attempts: <span class="previous-guesses"></span></p>
+        <p>Remaining attempts: <span class="remaining-guesses">10</span></p>
+      </section>
+
+      <button id="playAgain" class="hidden">Play again</button> <!--Botón de jugar de nuevo-->
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
